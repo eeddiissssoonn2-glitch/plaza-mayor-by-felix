@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mesa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fondo">
+
+<header>
+    <h1 id="tituloMesa"></h1>
+    <input type="text" id="buscador" placeholder="🔍 Buscar plato o bebida">
+</header>
+
+<div class="panel">
+
+    <h2>Menú</h2>
+    <ul id="menu"></ul>
+
+    <div class="nuevo">
+        <input type="text" id="nombrePlato" placeholder="Nombre del plato">
+        <input type="number" id="precioPlato" placeholder="Precio">
+        <button onclick="agregarPlato()">Agregar</button>
+    </div>
+
+    <button class="volver" onclick="volver()">⬅ Volver a mesas</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

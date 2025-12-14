@@ -1,0 +1,90 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.fondo {
+    background: linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    ), url("fondo-restaurante.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+button {
+    padding: 20px;
+    border-radius: 15px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    background: #f5f5f5;
+    color: #333;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ffcc00;
+}
+
+.panel {
+    background: rgba(255,255,255,0.95);
+    color: black;
+    max-width: 500px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 8px;
+    background: #eee;
+    border-radius: 8px;
+}
+
+li button {
+    background: crimson;
+    color: white;
+    padding: 5px 10px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+    width: calc(100% - 20px);
+}
+
+.nuevo button {
+    width: 100%;
+    background: #1e3c72;
+    color: white;
+}
+
+.volver {
+    margin-top: 20px;
+    width: 100%;
+}

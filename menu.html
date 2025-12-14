@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante Felix - Mesas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #222;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #444;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+    }
+
+    #mesas {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .mesa {
+      background-color: #333;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .mesa:hover {
+      background-color: #555;
+    }
+
+    .mesa.ocupada {
+      background-color: #d9534f;
+    }
+
+    #panel {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: #111;
+      padding: 10px;
+      text-align: center;
+    }
+
+    #panel button {
+      margin: 5px;
+      padding: 10px 15px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #panel button:hover {
+      background-color: #218838;
+    }
+
+    #pedido {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      padding: 40px;
+    }
+
+    #pedido h2 {
+      text-align: center;
+    }
+
+    #pedido textarea {
+      width: 100%;
+      height: 200px;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    #pedido button {
+      margin-top: 10px;
+    }
+
+    #caja {
+      position: fixed;
+      right: 20px;
+      top: 20px;
+      background-color: #333;
+      padding: 10px 15px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>🍽️ Restaurante Felix - Control de Mesas</header>
+
+  <div id="caja">💰 Caja: S/ <span id="totalCaja">0.00</span></div>
+
+  <section id="mesas"></section>
+
+  <div id="panel">
+    <button onclick="cerrarCaja()">Cerrar Caja</button>
+  </div>
+
+  <div id="pedido">
+    <h2 id="tituloMesa">Mesa</h2>
+    <textarea id="detallePedido" placeholder="Ej: 2 Pollo a la brasa, 1 Inca Kola 1L"></textarea><br />
+    <input type="number" id="totalPedido" placeholder="Total S/" /><br />
+    <button onclick="guardarPedido()">Guardar Pedido</button>
+    <button onclick="cerrarPedido()">Cerrar</button>
+  </div>
+
+  <script>
+    const mesasContainer = document.getElementById('mesas');
+    const pedidoDiv = document.getElementById('pedido');
+    const detallePedido = document.getElementById('detallePedido');
+    const totalPedido = document.getElementById('totalPedido');
+    const tituloMesa = document.getElementById('tituloMesa');
+    const totalCaja = document.getElementById('totalCaja');
+
+    let mesaActual = null;
+    let caja = 0;
+    let pedidos = {};
+
+    // Crear 17 mesas
+    for (let i = 1; i <= 17; i++) {
+      const mesa = document.createElement('div');
+      mesa.classList.add('mesa');
+      mesa.textContent = `Mesa ${i}`;
+      mesa.onclick = () => abrirPedido(i);
+      mesasContainer.appendChild(mesa);
+    }
+
+    function abrirPedido(numMesa) {
+      mesaActual = numMesa;
+      pedidoDiv.style.display = 'block';
+      tituloMesa.textContent = `Pedido Mesa ${numMesa}`;
+      detallePedido.value = pedidos[numMesa]?.detalle || '';
+      totalPedido.value = pedidos[numMesa]?.total || '';
+    }
+
+    function cerrarPedido() {
+      pedidoDiv.style.display = 'none';
+    }
+
+    function guardarPedido() {
+      const detalle = detallePedido.value.trim();
+      const total = parseFloat(totalPedido.value);
+
+      if (!detalle || isNaN(total)) {
+        alert('Por favor, complete el pedido y el total.');
+        return;
+      }
+
+      pedidos[mesaActual] = { detalle, total };
+      actualizarMesa(mesaActual, true);
+      pedidoDiv.style.display = 'none';
+      alert(`✅ Pedido guardado para Mesa ${mesaActual}`);
+    }
+
+    function actualizarMesa(numMesa, ocupada) {
+      const mesaDiv = mesasContainer.children[numMesa - 1];
+      if (ocupada) mesaDiv.classList.add('ocupada');
+      else mesaDiv.classList.remove('ocupada');
+    }
+
+    function cerrarCaja() {
+      let totalDia = 0;
+      for (let m in pedidos) {
+        totalDia += pedidos[m].total;
+      }
+      caja = totalDia;
+      totalCaja.textContent = caja.toFixed(2);
+      alert(`💰 Caja cerrada.\nTotal del día: S/ ${caja.toFixed(2)}`);
+      generarBoleta();
+    }
+
+    function generarBoleta() {
+      const boleta = pedidos;
+      const blob = new Blob([JSON.stringify(boleta, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `boleta-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      pedidos = {};
+      mesasContainer.querySelectorAll('.mesa').forEach(m => m.classList.remove('ocupada'));
+      totalCaja.textContent = '0.00';
+    }
+  </script>
+</body>
+</html>
